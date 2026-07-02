@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vizag Steel Plant Library Information System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+background:linear-gradient(135deg,#004e92,#000428);
+}
+
+.container{
+width:500px;
+padding:40px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+border-radius:20px;
+text-align:center;
+box-shadow:0 8px 25px rgba(0,0,0,.4);
+}
+
+h1,h2{
+color:white;
+margin-bottom:15px;
+}
+
+p{
+color:white;
+margin-bottom:20px;
+}
+
+.btn{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+font-size:18px;
+font-weight:600;
+color:white;
+cursor:pointer;
+}
+
+.login-main{
+background:#ff9800;
+}
+
+.register-main{
+background:#9c27b0;
+}
+
+.user{
+background:linear-gradient(45deg,#00c853,#64dd17);
+}
+
+.admin{
+background:linear-gradient(45deg,#2962ff,#00b0ff);
+}
+
+.submit{
+background:#333;
+}
+
+input{
+width:100%;
+padding:15px;
+margin:12px 0;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+.login-form{
+display:none;
+margin-top:25px;
+}
+
+#loginPage,#registerPage{
+display:none;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Welcome Page -->
+
+<div class="container" id="welcomePage">
+
+<h1>📚 Welcome To</h1>
+
+<h2>Vizag Steel Plant</h2>
+
+<h2>Library Information System</h2>
+
+<p>Access Library Resources, Books and Services Through the Login Portal.</p>
+
+<button class="btn login-main" onclick="showLoginPage()">
+Login
+</button>
+
+<button class="btn register-main" onclick="showRegisterPage()">
+Register
+</button>
+
+</div>
+
+
+<!-- Login Page -->
+
+<div class="container" id="loginPage">
+
+<h1>Library Information System</h1>
+
+<p>Select Login Type</p>
+
+<button class="btn user" onclick="showUserLogin()">
+User Login
+</button>
+
+<button class="btn admin" onclick="showAdminLogin()">
+Admin Login
+</button>
+
+
+<!-- User Login -->
+
+<div class="login-form" id="userForm">
+
+<h2>User Login</h2>
+
+<input type="text" id="userName" placeholder="Enter Username">
+
+<input type="password" id="userPassword" placeholder="Enter Password">
+
+<button class="btn submit" onclick="userLogin()">
+Login
+</button>
+
+</div>
+
+
+<!-- Admin Login -->
+
+<div class="login-form" id="adminForm">
+
+<h2>Admin Login</h2>
+
+<input type="text" id="adminName" placeholder="Enter Admin Name">
+
+<input type="password" id="adminPassword" placeholder="Enter Password">
+
+<button class="btn submit" onclick="adminLogin()">
+Login
+</button>
+
+</div>
+
+</div>
+
+
+<!-- Register Page -->
+
+<div class="container" id="registerPage">
+
+<h1>Register</h1>
+
+<p>Select Register Type</p>
+
+<button class="btn user" id="userRegisterBtn" onclick="showUserRegister()">
+User Register
+</button>
+
+<button class="btn admin" id="adminRegisterBtn" onclick="showAdminRegister()">
+Admin Register
+</button>
+
+
+<!-- User Register -->
+
+ <div class="login-form" id="userRegisterForm">
+
+    <h2>User Register</h2>
+
+    <input type="text" id="userFullName" placeholder="Enter Full Name">
+
+    <input type="text" id="registerUserName" placeholder="Enter User ID">
+
+    <input type="password" id="userPass1" placeholder="Password">
+
+    <input type="password" id="userPass2" placeholder="Confirm Password">
+
+    <button class="btn submit" onclick="registerUser()">
+        Register
+    </button>
+
+</div>
+
+
+<!-- Admin Register -->
+
+ <div class="login-form" id="adminRegisterForm">
+
+    <h2>Admin Register</h2>
+
+    <input type="text" id="adminFullName" placeholder="Enter Full Name">
+
+    <input type="text" id="registerAdminName" placeholder="Enter Admin ID">
+
+    <input type="password" id="adminPass1" placeholder="Password">
+
+    <input type="password" id="adminPass2" placeholder="Confirm Password">
+
+    <input type="password" id="adminKey" placeholder="Enter Library Key">
+
+    <button class="btn submit" onclick="registerAdmin()">
+        Register
+    </button>
+
+</div>
+
+</div>
+
+
+<script>
+
+function showLoginPage(){
+document.getElementById("welcomePage").style.display="none";
+document.getElementById("registerPage").style.display="none";
+document.getElementById("loginPage").style.display="block";
+}
+
+function showRegisterPage(){
+document.getElementById("welcomePage").style.display="none";
+document.getElementById("loginPage").style.display="none";
+document.getElementById("registerPage").style.display="block";
+}
+
+
+function showUserLogin(){
+document.getElementById("userForm").style.display="block";
+document.getElementById("adminForm").style.display="none";
+}
+
+function showAdminLogin(){
+document.getElementById("adminForm").style.display="block";
+document.getElementById("userForm").style.display="none";
+}
+
+
+function showUserRegister(){
+
+document.getElementById("userRegisterBtn").style.display="none";
+document.getElementById("adminRegisterBtn").style.display="none";
+
+document.getElementById("userRegisterForm").style.display="block";
+document.getElementById("adminRegisterForm").style.display="none";
+
+}
+
+function showAdminRegister(){
+
+document.getElementById("userRegisterBtn").style.display="none";
+document.getElementById("adminRegisterBtn").style.display="none";
+
+document.getElementById("adminRegisterForm").style.display="block";
+document.getElementById("userRegisterForm").style.display="none";
+
+}
+
+
+function userLogin(){
+
+let username=document.getElementById("userName").value.trim();
+let password=document.getElementById("userPassword").value;
+
+if(username=="" || password==""){
+alert("Please enter username and password");
+return;
+}
+
+fetch("/login-user",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+username:username,
+password:password
+})
+})
+.then(response=>response.json())
+.then(data=>{
+if(data.status === "success") {
+window.location.href=data.redirect;
+} else {
+alert(data.message);
+}
+})
+.catch(err=>{
+console.error(err);
+alert("Error logging in");
+});
+
+}
+
+
+function adminLogin(){
+
+let admin=document.getElementById("adminName").value.trim();
+let password=document.getElementById("adminPassword").value;
+
+if(admin=="" || password==""){
+alert("Please enter Admin ID and password");
+return;
+}
+
+fetch("/login-admin",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+adminname:admin,
+password:password
+})
+})
+.then(response=>response.json())
+.then(data=>{
+if(data.status === "success") {
+window.location.href=data.redirect;
+} else {
+alert(data.message);
+}
+})
+.catch(err=>{
+console.error(err);
+alert("Error logging in");
+});
+
+}
+
+
+function registerUser(){
+
+let fullname=document.getElementById("userFullName").value.trim();
+let username=document.getElementById("registerUserName").value.trim();
+let p1=document.getElementById("userPass1").value;
+let p2=document.getElementById("userPass2").value;
+
+if(fullname=="" || username=="" || p1==""){
+alert("Please fill in all fields");
+return;
+}
+
+if(p1!=p2){
+alert("Passwords do not match");
+return;
+}
+
+fetch("/register-user",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+fullname:fullname,
+username:username,
+password:p1
+})
+})
+.then(response=>response.text())
+.then(data=>{
+alert(data);
+if(data === "User Registered Successfully") {
+showLoginPage();
+showUserLogin();
+document.getElementById("userFullName").value = "";
+document.getElementById("registerUserName").value = "";
+document.getElementById("userPass1").value = "";
+document.getElementById("userPass2").value = "";
+}
+})
+.catch(err=>{
+console.error(err);
+alert("Registration failed");
+});
+
+}
+
+
+function registerAdmin(){
+
+let fullname=document.getElementById("adminFullName").value.trim();
+let adminname=document.getElementById("registerAdminName").value.trim();
+let p1=document.getElementById("adminPass1").value;
+let p2=document.getElementById("adminPass2").value;
+let key=document.getElementById("adminKey").value.trim();
+
+if(fullname=="" || adminname=="" || p1=="" || key==""){
+alert("Please fill in all fields");
+return;
+}
+
+if(p1!=p2){
+alert("Passwords do not match");
+return;
+}
+
+fetch("/register-admin",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+fullname:fullname,
+adminname:adminname,
+password:p1,
+libraryKey:key
+})
+})
+.then(response=>response.text())
+.then(data=>{
+alert(data);
+if(data === "Admin Registered Successfully") {
+showLoginPage();
+showAdminLogin();
+document.getElementById("adminFullName").value = "";
+document.getElementById("registerAdminName").value = "";
+document.getElementById("adminPass1").value = "";
+document.getElementById("adminPass2").value = "";
+document.getElementById("adminKey").value = "";
+}
+})
+.catch(err=>{
+console.error(err);
+alert("Registration failed");
+});
+
+}
+
+</script>
+
+</body>
+</html>

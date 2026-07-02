@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Information System</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+        }
+
+        .navbar{
+            background:#004e92;
+            color:white;
+            padding:15px 30px;
+            font-size:24px;
+            font-weight:600;
+        }
+
+        .container{
+            display:flex;
+            min-height:100vh;
+        }
+
+        .sidebar{
+            width:280px;
+            background:#002855;
+            padding:20px;
+        }
+
+        .sidebar h2{
+            color:white;
+            text-align:center;
+            margin-bottom:20px;
+            border-bottom:2px solid white;
+            padding-bottom:10px;
+        }
+
+        .sidebar ul{
+            list-style:none;
+        }
+
+        .sidebar ul li{
+            margin-bottom:15px;
+        }
+
+        .sidebar ul li a{
+            display:block;
+            text-decoration:none;
+            color:white;
+            background:#004e92;
+            padding:12px;
+            border-radius:8px;
+            transition:0.3s;
+        }
+
+        .sidebar ul li a:hover{
+            background:#007bff;
+        }
+
+        .content{
+            flex:1;
+            padding:30px;
+        }
+
+        .search-box{
+            display:flex;
+            gap:10px;
+            margin:20px 0;
+        }
+
+        .search-box input{
+            flex:1;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        .search-box select{
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        .search-box button{
+            padding:12px 20px;
+            border:none;
+            background:#004e92;
+            color:white;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        .books{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:20px;
+            margin-top:20px;
+        }
+
+        .book-card{
+            background:white;
+            padding:15px;
+            border-radius:12px;
+            text-align:center;
+            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .book-card img{
+            width:120px;
+            height:170px;
+            margin-bottom:10px;
+        }
+
+        .wishlist{
+            color:red;
+            font-size:22px;
+            cursor:pointer;
+        }
+
+        .page{
+            display:none;
+        }
+
+        #home{
+            display:block;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        table,th,td{
+            border:1px solid #ccc;
+        }
+
+        th,td{
+            padding:12px;
+            text-align:center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        📚 Vizag Steel Plant Library Information System
+    </div>
+
+    <div class="container">
+
+        <div class="sidebar">
+
+            <h2>📚 Menu</h2>
+
+            <ul>
+                <li><a href="#" onclick="showPage('home')">🏠 Home</a></li>
+                <li><a href="#" onclick="showPage('explore')">📖 Explore Books</a></li>
+                <li><a href="#" onclick="showPage('wishlist')">❤️ Wishlist</a></li>
+                <li><a href="#" onclick="showPage('ratings')">⭐ Ratings</a></li>
+                <li><a href="#" onclick="showPage('profile')">👤 Profile</a></li>
+                <li><a href="/logout">🚪 Logout</a></li>
+            </ul>
+
+        </div>
+
+        <div class="content">
+
+            <!-- HOME PAGE -->
+            <div id="home" class="page">
+
+                <h2>Welcome {{ fullname }} 👋</h2>
+
+                <div class="search-box">
+                    <input type="text" placeholder="Search books by title or author">
+
+                    <select>
+                        <option>Filter</option>
+                        <option>All Books</option>
+                        <option>Programming</option>
+                        <option>Database</option>
+                        <option>Networks</option>
+                        <option>Top Rated</option>
+                    </select>
+
+                    <button>Search</button>
+                </div>
+
+                <h2>📚 All Books Available</h2>
+
+                <div class="books">
+
+                    <div class="book-card">
+                        <img src="https://via.placeholder.com/120x170">
+                        <h3>Python Programming</h3>
+                        <p>Author: John Smith</p>
+                        <p>⭐ 4.8</p>
+                        {% if 'Python Programming' in wishlisted_titles %}
+                        <span class="wishlist" onclick="addToWishlist('Python Programming', 'John Smith', 4.8, 'https://via.placeholder.com/120x170', this)">❤️</span>
+                        {% else %}
+                        <span class="wishlist" onclick="addToWishlist('Python Programming', 'John Smith', 4.8, 'https://via.placeholder.com/120x170', this)">♡</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="book-card">
+                        <img src="https://via.placeholder.com/120x170">
+                        <h3>Data Structures</h3>
+                        <p>Author: David Miller</p>
+                        <p>⭐ 4.7</p>
+                        {% if 'Data Structures' in wishlisted_titles %}
+                        <span class="wishlist" onclick="addToWishlist('Data Structures', 'David Miller', 4.7, 'https://via.placeholder.com/120x170', this)">❤️</span>
+                        {% else %}
+                        <span class="wishlist" onclick="addToWishlist('Data Structures', 'David Miller', 4.7, 'https://via.placeholder.com/120x170', this)">♡</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="book-card">
+                        <img src="https://via.placeholder.com/120x170">
+                        <h3>Computer Networks</h3>
+                        <p>Author: Tanenbaum</p>
+                        <p>⭐ 4.9</p>
+                        {% if 'Computer Networks' in wishlisted_titles %}
+                        <span class="wishlist" onclick="addToWishlist('Computer Networks', 'Tanenbaum', 4.9, 'https://via.placeholder.com/120x170', this)">❤️</span>
+                        {% else %}
+                        <span class="wishlist" onclick="addToWishlist('Computer Networks', 'Tanenbaum', 4.9, 'https://via.placeholder.com/120x170', this)">♡</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="book-card">
+                        <img src="https://via.placeholder.com/120x170">
+                        <h3>Database Management</h3>
+                        <p>Author: Elmasri</p>
+                        <p>⭐ 4.6</p>
+                        {% if 'Database Management' in wishlisted_titles %}
+                        <span class="wishlist" onclick="addToWishlist('Database Management', 'Elmasri', 4.6, 'https://via.placeholder.com/120x170', this)">❤️</span>
+                        {% else %}
+                        <span class="wishlist" onclick="addToWishlist('Database Management', 'Elmasri', 4.6, 'https://via.placeholder.com/120x170', this)">♡</span>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- EXPLORE BOOKS -->
+            <div id="explore" class="page">
+
+                <h2>📖 Explore Books</h2>
+
+                <ul>
+                    <li>Python Programming</li>
+                    <li>Java Programming</li>
+                    <li>C Programming</li>
+                    <li>Operating Systems</li>
+                    <li>Computer Networks</li>
+                    <li>Database Management</li>
+                </ul>
+
+            </div>
+
+            <!-- WISHLIST -->
+            <div id="wishlist" class="page">
+
+                <h2>❤️ Wishlist</h2>
+
+                {% if wishlist_books %}
+                <div class="books">
+                    {% for book in wishlist_books %}
+                    <div class="book-card">
+                        <img src="{{ book.book_image or 'https://via.placeholder.com/120x170' }}">
+                        <h3>{{ book.book_title }}</h3>
+                        <p>Author: {{ book.book_author }}</p>
+                        <p>⭐ {{ book.book_rating }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p>No books added to wishlist.</p>
+                {% endif %}
+
+            </div>
+
+            <!-- RATINGS -->
+            <div id="ratings" class="page">
+
+                <h2>⭐ Book Ratings</h2>
+
+                <table>
+                    <tr>
+                        <th>Book</th>
+                        <th>Rating</th>
+                    </tr>
+
+                    <tr>
+                        <td>Python Programming</td>
+                        <td>4.8</td>
+                    </tr>
+
+                    <tr>
+                        <td>Data Structures</td>
+                        <td>4.7</td>
+                    </tr>
+
+                    <tr>
+                        <td>Computer Networks</td>
+                        <td>4.9</td>
+                    </tr>
+                </table>
+
+            </div>
+
+            <!-- PROFILE -->
+            <div id="profile" class="page">
+
+                <h2>👤 User Profile</h2>
+
+                <br>
+
+                <p><strong>Name:</strong> {{ fullname }}</p>
+                <p><strong>User ID / Employee ID:</strong> {{ username }}</p>
+                <p><strong>Department:</strong> Library</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function showPage(pageId)
+        {
+            let pages = document.getElementsByClassName("page");
+
+            for(let i = 0; i < pages.length; i++)
+            {
+                pages[i].style.display = "none";
+            }
+
+            document.getElementById(pageId).style.display = "block";
+        }
+
+        function addToWishlist(title, author, rating, image, element) {
+            fetch("/add-to-wishlist", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    title: title,
+                    author: author,
+                    rating: rating,
+                    image: image
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "success") {
+                    alert(data.message);
+                    element.innerHTML = "❤️";
+                    window.location.reload();
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Failed to add to wishlist.");
+            });
+        }
+    </script>
+
+</body>
+</html>
